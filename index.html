@@ -37,6 +37,8 @@
 
         html, body { height: 100%; }
 
+        html { scrollbar-gutter: stable; }
+
         body {
             font-family: 'Fira Code', Monaco, Consolas, monospace;
             background: var(--bg);
@@ -215,7 +217,7 @@
         /* ---------- Section tabs ---------- */
         .tabs {
             display: flex;
-            align-items: center;
+            align-items: baseline;
             flex-wrap: wrap;
             gap: 0.35rem 0.9rem;
             margin-bottom: calc(clamp(1rem, 2.2vh, 1.45rem) - var(--colgap));
@@ -223,6 +225,7 @@
 
         .tab {
             color: var(--faint);
+            line-height: 1.35;
             font-size: 1.08rem;
             font-weight: 600;
             text-decoration: none;
@@ -246,10 +249,15 @@
             flex: 1 1 0;
             min-width: 0;
             height: 1px;
+            align-self: flex-start;
+            margin-top: 0.75em;
             background: var(--border);
         }
 
         [hidden] { display: none !important; }
+
+        .section { min-height: calc(100dvh - 18rem); }
+        .section:focus { outline: none; }
 
         .subhead {
             color: var(--faint);
@@ -662,9 +670,9 @@
                 </div>
 
                 <nav class="tabs" role="tablist" aria-label="Sections">
-                    <a class="tab" id="tab-research" role="tab" href="#research" aria-controls="research" aria-selected="true">research projects and papers</a>
+                    <a class="tab" id="tab-research" role="tab" href="#research" aria-controls="research" aria-selected="true">research projects<br>and papers</a>
                     <a class="tab" id="tab-reading" role="tab" href="#reading" aria-controls="reading" aria-selected="false">reading</a>
-                    <a class="tab" id="tab-also" role="tab" href="#also" aria-controls="also" aria-selected="false">also</a>
+                    <a class="tab" id="tab-work" role="tab" href="#work" aria-controls="work" aria-selected="false">other work</a>
                     <a class="tab" id="tab-education" role="tab" href="#education" aria-controls="education" aria-selected="false">education</a>
                     <span class="rule"></span>
                 </nav>
@@ -759,7 +767,7 @@
                     </a>
                 </section>
 
-                <section class="section" id="also" role="tabpanel" aria-labelledby="tab-also" tabindex="-1">
+                <section class="section" id="work" role="tabpanel" aria-labelledby="tab-work" tabindex="-1">
                     <a class="row" href="https://thinkwaveresearch.substack.com/p/the-open-weight-paradox-how-model" target="_blank" rel="noopener">
                         <span class="row-line">
                             <span class="row-title">The Open-Weight Paradox</span>
@@ -1019,6 +1027,8 @@
                 select(name);
                 if (history.replaceState) history.replaceState(null, '', '#' + name);
                 else location.hash = name;
+                var strip = document.querySelector('.tabs');
+                if (strip && strip.getBoundingClientRect().top < 0) strip.scrollIntoView();
             });
             tab.addEventListener('keydown', function (e) {
                 var step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
@@ -1034,6 +1044,7 @@
         function fromHash(scroll) {
             var name = (location.hash || '').replace('#', '');
             if (name === 'papers') name = 'research';
+            if (name === 'also') name = 'work';
             if (!name) return false;
             if (!select(name)) { select(tabs[0].getAttribute('aria-controls')); return false; }
             if (scroll) {
@@ -1043,7 +1054,10 @@
             return true;
         }
 
-        if (!fromHash(false)) select(tabs[0].getAttribute('aria-controls'));
+        if (fromHash(false)) {
+            window.scrollTo(0, 0);
+            window.addEventListener('load', function () { window.scrollTo(0, 0); });
+        } else select(tabs[0].getAttribute('aria-controls'));
         window.addEventListener('hashchange', function () { fromHash(true); });
     })();
     </script>
