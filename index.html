@@ -30,6 +30,7 @@
             --accent: #1257c4;
             --tile: #fffdf9;
             --shadow: 0 1px 2px rgba(60, 50, 35, 0.05), 0 3px 10px rgba(60, 50, 35, 0.05);
+            --colgap: clamp(1.75rem, 4vh, 2.75rem);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -154,7 +155,7 @@
         .text-col {
             display: flex;
             flex-direction: column;
-            gap: clamp(1.75rem, 4vh, 2.75rem);
+            gap: var(--colgap);
             min-width: 0;
         }
 
@@ -210,6 +211,45 @@
         }
 
         h2::before { content: '# '; color: var(--accent); }
+
+        /* ---------- Section tabs ---------- */
+        .tabs {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.35rem 1.15rem;
+            margin-bottom: calc(clamp(1rem, 2.2vh, 1.45rem) - var(--colgap));
+        }
+
+        .tab {
+            color: var(--faint);
+            font-size: 1.08rem;
+            font-weight: 600;
+            text-decoration: none;
+            background: none;
+            border: 0;
+            padding: 0;
+            font-family: inherit;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: color 0.15s;
+        }
+
+        .tab::before { content: '# '; color: var(--border); transition: color 0.15s; }
+        .tab:hover { color: var(--bright); }
+        .tab:hover::before { color: var(--accent); }
+        .tab[aria-selected="true"] { color: var(--bright); }
+        .tab[aria-selected="true"]::before { color: var(--accent); }
+        .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+        .tabs .rule {
+            flex: 1;
+            min-width: 1.5rem;
+            height: 1px;
+            background: var(--border);
+        }
+
+        [hidden] { display: none !important; }
 
         /* ---------- Sections ---------- */
         .section-head {
@@ -609,12 +649,16 @@
                     </p>
                 </div>
 
-                <section class="section" id="research">
-                    <div class="section-head">
-                        <h2>research</h2>
-                        <span class="rule"></span>
-                    </div>
+                <nav class="tabs" role="tablist" aria-label="Sections">
+                    <a class="tab" id="tab-research" role="tab" href="#research" aria-controls="research" aria-selected="true">research</a>
+                    <a class="tab" id="tab-papers" role="tab" href="#papers" aria-controls="papers" aria-selected="false">papers</a>
+                    <a class="tab" id="tab-reading" role="tab" href="#reading" aria-controls="reading" aria-selected="false">reading</a>
+                    <a class="tab" id="tab-also" role="tab" href="#also" aria-controls="also" aria-selected="false">also</a>
+                    <a class="tab" id="tab-education" role="tab" href="#education" aria-controls="education" aria-selected="false">education</a>
+                    <span class="rule"></span>
+                </nav>
 
+                <section class="section" id="research" role="tabpanel" aria-labelledby="tab-research" tabindex="-1">
                     <article class="item">
                         <div class="item-head">
                             <a class="item-title" href="https://kunalssingh.com/us-frontier-ai-legislation-tracker/" target="_blank" rel="noopener">US Frontier AI Legislation Tracker (2025–2026)</a>
@@ -658,12 +702,7 @@
                     </article>
                 </section>
 
-                <section class="section" id="papers">
-                    <div class="section-head">
-                        <h2>papers</h2>
-                        <span class="rule"></span>
-                    </div>
-
+                <section class="section" id="papers" role="tabpanel" aria-labelledby="tab-papers" tabindex="-1">
                     <article class="item">
                         <div class="item-head">
                             <a class="item-title" href="https://www.belfercenter.org/research-analysis/do-frontier-ai-developers-act-third-party-risk-findings" target="_blank" rel="noopener">Do Frontier AI Developers Act on Third-party Risk Findings?</a>
@@ -698,12 +737,7 @@
                     </article>
                 </section>
 
-                <section class="section" id="reading">
-                    <div class="section-head">
-                        <h2>reading</h2>
-                        <span class="rule"></span>
-                    </div>
-
+                <section class="section" id="reading" role="tabpanel" aria-labelledby="tab-reading" tabindex="-1">
                     <a class="row" href="reading/ai-evaluation-and-auditing/">
                         <span class="row-line">
                             <span class="row-title">Third-Party AI Evaluations and Audit Standards</span>
@@ -714,12 +748,7 @@
                     </a>
                 </section>
 
-                <section class="section" id="also">
-                    <div class="section-head">
-                        <h2>also</h2>
-                        <span class="rule"></span>
-                    </div>
-
+                <section class="section" id="also" role="tabpanel" aria-labelledby="tab-also" tabindex="-1">
                     <a class="row" href="https://thinkwaveresearch.substack.com/p/the-open-weight-paradox-how-model" target="_blank" rel="noopener">
                         <span class="row-line">
                             <span class="row-title">The Open-Weight Paradox</span>
@@ -757,12 +786,7 @@
                     </a>
                 </section>
 
-                <section class="section" id="education">
-                    <div class="section-head">
-                        <h2>education</h2>
-                        <span class="rule"></span>
-                    </div>
-
+                <section class="section" id="education" role="tabpanel" aria-labelledby="tab-education" tabindex="-1">
                     <div class="edu">
                         <div class="edu-row">
                             <span class="edu-degree">Master of Computer Applications</span>
@@ -796,12 +820,8 @@
                     <nav class="frame-nav">
                         <a href="https://drive.google.com/drive/folders/1P-9fwEC1QKuYo3ucWi2WL6CwkvimteDo?usp=sharing" target="_blank" rel="noopener">cv</a>
                         <a href="https://thinkwaveresearch.substack.com/" target="_blank" rel="noopener">blog</a>
-                        <a href="https://scholar.google.com/citations?hl=en&user=tgF7jnUAAAAJ" target="_blank" rel="noopener">scholar</a>
-                        <a href="#research">research</a>
-                        <a href="#papers">papers</a>
+                        <a href="https://scholar.google.com/citations?hl=en&user=tgF7jnUAAAAJ" target="_blank" rel="noopener">research</a>
                         <a href="#reading">reading</a>
-                        <a href="#also">also</a>
-                        <a href="#education">education</a>
                     </nav>
 
                     <div class="contact">
@@ -960,6 +980,60 @@
                 }
             } catch (e) { /* counter stays hidden */ }
         })();
+    </script>
+
+    <script>
+    (function () {
+        var tabs = [].slice.call(document.querySelectorAll('.tab'));
+        var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+        if (!tabs.length || panels.indexOf(null) !== -1) return;
+
+        function select(name, focus) {
+            var found = false;
+            tabs.forEach(function (tab, i) {
+                var on = tab.getAttribute('aria-controls') === name;
+                if (on) found = true;
+                tab.setAttribute('aria-selected', on ? 'true' : 'false');
+                tab.setAttribute('tabindex', on ? '0' : '-1');
+                panels[i].hidden = !on;
+                if (on && focus) tab.focus();
+            });
+            return found;
+        }
+
+        tabs.forEach(function (tab, i) {
+            tab.addEventListener('click', function (e) {
+                e.preventDefault();
+                var name = tab.getAttribute('aria-controls');
+                select(name);
+                if (history.replaceState) history.replaceState(null, '', '#' + name);
+                else location.hash = name;
+            });
+            tab.addEventListener('keydown', function (e) {
+                var step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+                if (e.key === 'Home') { e.preventDefault(); select(tabs[0].getAttribute('aria-controls'), true); return; }
+                if (e.key === 'End') { e.preventDefault(); select(tabs[tabs.length - 1].getAttribute('aria-controls'), true); return; }
+                if (!step) return;
+                e.preventDefault();
+                var next = (i + step + tabs.length) % tabs.length;
+                select(tabs[next].getAttribute('aria-controls'), true);
+            });
+        });
+
+        function fromHash(scroll) {
+            var name = (location.hash || '').replace('#', '');
+            if (!name) return false;
+            if (!select(name)) { select(tabs[0].getAttribute('aria-controls')); return false; }
+            if (scroll) {
+                var strip = document.querySelector('.tabs');
+                if (strip) strip.scrollIntoView({ block: 'start', behavior: 'smooth' });
+            }
+            return true;
+        }
+
+        if (!fromHash(false)) select(tabs[0].getAttribute('aria-controls'));
+        window.addEventListener('hashchange', function () { fromHash(true); });
+    })();
     </script>
 </body>
 </html>
