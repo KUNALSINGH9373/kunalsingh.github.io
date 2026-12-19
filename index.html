@@ -276,6 +276,27 @@
             max-width: 64ch;
         }
 
+        .item-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.15rem 0.7rem;
+            margin-top: 0.4rem;
+            font-size: 0.78rem;
+            color: var(--faint);
+        }
+
+        .item-links a { color: var(--faint); }
+        .item-links a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+        .item-links a + a::before {
+            content: "·";
+            color: var(--border);
+            margin-right: 0.7rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+
         .tag-accepted {
             color: var(--tile);
             background: var(--accent);
@@ -607,9 +628,13 @@
                             <a class="item-title" href="https://www.belfercenter.org/research-analysis/do-frontier-ai-developers-act-third-party-risk-findings" target="_blank" rel="noopener">Do Frontier AI Developers Act on Third-party Risk Findings?</a>
                             <span class="tag">MATS 10</span>
                             <span class="tag tag-accepted">accepted · ICLR 2027</span>
-                            <a class="note" href="https://kunalssingh.com/eval-response/" target="_blank" rel="noopener">reading site</a>
                         </div>
                         <p class="item-sub">Analyzing publicly available evidence of company responses to evaluations</p>
+                        <p class="item-links">
+                            <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7771982" target="_blank" rel="noopener">SSRN preprint</a>
+                            <a href="https://www.belfercenter.org/research-analysis/do-frontier-ai-developers-act-third-party-risk-findings" target="_blank" rel="noopener">Harvard Belfer Center</a>
+                            <a href="https://kunalssingh.com/eval-response/" target="_blank" rel="noopener">website</a>
+                        </p>
                         <p class="item-desc">This study examines whether publicly reported evaluations of frontier AI systems lead to documented action. We screened more than 6,600 publications from 46 government and independent evaluation organisations, identifying 1,146 findings across 457 reports. We traced company responses, policy uptake, and public coverage; among 190 significant-risk findings concerning named systems or developers, 152 (80%) lacked a publicly documented company response meeting the study's proportionality standard. We also compare the frontier-AI evaluation ecosystem with oversight arrangements in pharmaceuticals, nuclear safety, transportation, finance, and related sectors. Based on this comparison, the paper proposes stronger mechanisms for evaluation access, response, remediation, independent verification, escalation, and continuing follow-up.</p>
                     </article>
 
